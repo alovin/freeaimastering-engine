@@ -10,13 +10,40 @@ Version 2026.12.12 · engine sha256 `02f5746eb8ad` (the hash the website prints 
 
 ## The website
 
-[freeaimastering.com](https://www.freeaimastering.com/) runs this engine in the browser tab: free, no account, no paid
-tier, and the song is never uploaded (0 uploads, 0 third-party requests). In: WAV, AIFF, FLAC, MP3, M4A. Out: WAV or FLAC
-(16-bit dithered, 24-bit, 32-bit float), MP3 320 kbps or V0, AAC/Opus where the browser has the encoder. Level-matched
-before/after, a report of every stage, versions, release files for distributors, album and batch mastering.
-Loudness presets: Streaming -14, Competitive -11, Club -9, Apple Music -16 LUFS. Default since v2026.12.8-2: -11 for every
-genre and style (Gentle -16, Loud -9, Podcast / voice -16), in the studio and on the command line; before it, -14 for most
-genres. Recall strings from the studio always carry the target.
+[freeaimastering.com](https://www.freeaimastering.com/) runs this engine in the browser tab. The song is not uploaded to be
+mastered: decoding, analysis, mastering and playback happen on your device.
+
+- **Free:** mastering and listening without an account and without a limit. Downloading a master needs a free account
+  (Google, or your e-mail address and a 6-digit code – no password, no payment) and is free for 2 songs a day: MP3
+  (320 kbps or V0), 16-bit WAV, and AAC or Opus where the browser has the encoder. The LUFS meter, mix check and other
+  measuring tools need no account.
+- **Pro (optional):** $5 a month, $39 a year, or $99 once (lifetime, for the first 100 buyers). It removes the daily limits
+  and adds 24-bit and 32-bit float WAV, FLAC, the release pack and a CD image. Current prices and limits:
+  [freeaimastering.com/pro](https://www.freeaimastering.com/pro).
+- **What can leave the device:** only what you choose to send – a share link you make, or a song you save to
+  "My songs" (the site's private cloud library). Mastering itself never needs either.
+
+In: WAV, AIFF, FLAC, MP3, M4A. Level-matched before/after, a report of every stage, versions, release files for
+distributors, album and batch mastering. Loudness presets: Streaming -14, Competitive -11, Club -9, Apple Music -16 LUFS.
+Default since v2026.12.8-2: -11 for every genre and style (Gentle -16, Loud -9, Podcast / voice -16), in the studio and on
+the command line; before it, -14 for most genres. Recall strings from the studio always carry the target.
+
+## How to verify that nothing is uploaded
+
+You do not have to take our word for it:
+
+1. **Network tab.** Open the browser's developer tools (F12 → Network), load a song and master it. You see the page's own
+   files, small same-origin usage counts (`/a/e`, no audio and no file names) and the site's session recorder from
+   `www.plainreplay.com` (page clicks and scrolling, run by the same operator; it never records audio – block it and the
+   site works the same). No request carries your audio; the request sizes stay small however big your song is.
+2. **Offline.** Open the site once, then turn on airplane mode (or disconnect Wi-Fi) and master a song: it still works,
+   because the engine runs in the tab (a service worker keeps the app for offline use). Downloads check the free account
+   online (a device that signed in before can still save offline).
+3. **Same engine, same output.** The site prints this engine's hash in its
+   [specification](https://www.freeaimastering.com/how-ai-mastering-works#spec). Master a WAV in the studio with a
+   16-bit WAV download, copy its recall string, and run `node bin/fam-master.mjs mix.wav master.wav --recall <string>`
+   here: the audio data is bit-identical (the website only adds tags around it). Compare the decoded audio, e.g.
+   `ffmpeg -i site.wav -map 0:a -f md5 -` and the same for `master.wav`.
 
 ## Command line
 
